@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ad-Compliance Scanner{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- TailwindCSS CDN with Custom Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-navy': '#213B4E',
+                        'primary-purple': '#5F66D3',
+                        'primary-light': '#8B9DC3',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 3s linear infinite',
+                        'bounce-in': 'bounceIn 1.2s cubic-bezier(.22,1.61,.36,1)',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out',
+                        'logo-spin': 'logoSpin 2.5s cubic-bezier(.22,1.61,.36,1)',
+                        'bg-flow': 'bgFlow 8s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'progress-fill': 'progressFill 2s ease-out',
+                        'slide-in-right': 'slideInRight 0.3s ease-out',
+                        'modal-slide-in': 'modalSlideIn 0.3s ease-out',
+                    },
+                    keyframes: {
+                        bounceIn: {
+                            '0%': { transform: 'scale(0.3) rotate(-10deg)', opacity: '0' },
+                            '50%': { transform: 'scale(1.05) rotate(5deg)' },
+                            '70%': { transform: 'scale(0.9) rotate(-2deg)' },
+                            '100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' },
+                        },
+                        fadeInUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        logoSpin: {
+                            '0%': { transform: 'scale(1) rotate(0deg)' },
+                            '50%': { transform: 'scale(1.1) rotate(135deg)' },
+                            '100%': { transform: 'scale(1) rotate(270deg)' },
+                        },
+                        bgFlow: {
+                            '0%, 100%': { transform: 'translateX(0) translateY(0)' },
+                            '25%': { transform: 'translateX(-10px) translateY(-5px)' },
+                            '50%': { transform: 'translateX(5px) translateY(-10px)' },
+                            '75%': { transform: 'translateX(-5px) translateY(5px)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        progressFill: {
+                            '0%': { width: '0%' },
+                            '100%': { width: '100%' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        modalSlideIn: {
+                            '0%': { transform: 'scale(0.9) translateY(-20px)', opacity: '0' },
+                            '100%': { transform: 'scale(1) translateY(0)', opacity: '1' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- ClaimSafer Custom Styles -->
+    <style>
+        /* Primary Button */
+        .btn-primary {
+            @apply bg-primary-purple hover:bg-primary-navy text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl;
+        }
+        
+        /* Secondary Button */
+        .btn-secondary {
+            @apply bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg transition-all duration-200 border border-gray-300;
+        }
+        
+        /* Main Card */
+        .card-main {
+            @apply bg-white rounded-xl shadow-lg border border-gray-200 p-6 transition-all duration-200 hover:shadow-xl hover:border-primary-light;
+        }
+        
+        /* Animated Background */
+        .bg-animated {
+            background: linear-gradient(135deg, #213B4E 0%, #5F66D3 50%, #8B9DC3 100%);
+            animation: bgFlow 8s ease-in-out infinite;
+        }
+        
+        /* Floating Particles */
+        .particle {
+            @apply absolute w-2 h-2 bg-white rounded-full opacity-60;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 60%; left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { top: 40%; left: 80%; animation-delay: 2s; }
+        .particle:nth-child(4) { top: 80%; left: 70%; animation-delay: 3s; }
+        .particle:nth-child(5) { top: 30%; left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { top: 70%; left: 30%; animation-delay: 5s; }
+        .particle:nth-child(7) { top: 10%; left: 60%; animation-delay: 6s; }
+        .particle:nth-child(8) { top: 50%; left: 90%; animation-delay: 7s; }
+        .particle:nth-child(9) { top: 90%; left: 40%; animation-delay: 8s; }
+        
+        /* Progress Bar */
+        .progress-bar {
+            @apply w-full bg-gray-200 rounded-full h-2 overflow-hidden;
+        }
+        
+        .progress-fill {
+            @apply h-full bg-gradient-to-r from-primary-purple to-primary-navy rounded-full transition-all duration-1000 ease-out;
+            animation: progressFill 2s ease-out;
+        }
+        
+        /* Hover Effects */
+        .hover-lift {
+            @apply transition-all duration-200 transform hover:scale-105 hover:shadow-lg;
+        }
+        
+        .hover-glow {
+            @apply transition-all duration-200 hover:shadow-lg hover:shadow-primary-purple/25;
+        }
+        
+        /* Input Fields */
+        .input-field {
+            @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-purple focus:border-transparent transition-all duration-200 bg-white;
+        }
+        
+        /* Form Labels */
+        .form-label {
+            @apply block text-sm font-medium text-gray-700 mb-2;
+        }
+        
+        /* Toast Notifications */
+        .toast {
+            @apply fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transform transition-all duration-200;
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        /* Modal Styles */
+        .modal-backdrop {
+            @apply fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm transition-all duration-300;
+        }
+        
+        .modal-content {
+            @apply bg-white rounded-xl shadow-2xl transform transition-all duration-300;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen font-inter">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <!-- Logo with Animation -->
+                    <div class="flex items-center space-x-3">
+                        <div class="logo-bounce">
+                            <svg class="w-10 h-10 text-primary-purple hover:text-primary-navy transition-colors duration-200 cursor-pointer" viewBox="0 0 64 64" fill="none" onclick="this.classList.toggle('logo-spin')">
+                                <path class="logo-path-1" d="M32 8L48 24H40V40H24V24H16L32 8Z" fill="currentColor" opacity="0.8"/>
+                                <path class="logo-path-2" d="M32 56L16 40H24V24H40V40H48L32 56Z" fill="currentColor" opacity="0.6"/>
+                                <path class="logo-path-3" d="M8 32L24 16V24H40V40H24V48L8 32Z" fill="currentColor" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-primary-navy">Ad-Compliance Scanner</h1>
+                            <span class="text-sm text-gray-500">AI-Powered Health Claim Analysis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="text-gray-600 hover:text-primary-purple px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Home</a>
+                    <a href="/health" class="text-gray-600 hover:text-primary-purple px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Health</a>
+                    <button class="btn-primary text-sm py-2 px-4" onclick="showLoadingScreen()">
+                        🚀 New Scan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="text-center">
+                <p class="text-gray-400">&copy; 2024 Ad-Compliance Scanner. AI-powered health claim compliance analysis.</p>
+                <p class="text-gray-500 text-sm mt-2">Built with FastAPI, DeepSeek AI, and TailwindCSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-animated flex-center z-50 hidden">
+        <div class="relative">
+            <!-- Floating Particles -->
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            
+            <!-- Logo -->
+            <div class="logo-bounce">
+                <svg class="w-16 h-16 text-white mx-auto" viewBox="0 0 64 64" fill="none">
+                    <path class="logo-path-1" d="M32 8L48 24H40V40H24V24H16L32 8Z" fill="currentColor" opacity="0.8"/>
+                    <path class="logo-path-2" d="M32 56L16 40H24V24H40V40H48L32 56Z" fill="currentColor" opacity="0.6"/>
+                    <path class="logo-path-3" d="M8 32L24 16V24H40V40H24V48L8 32Z" fill="currentColor" opacity="0.4"/>
+                </svg>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="progress-bar mt-8">
+                <div class="progress-fill"></div>
+            </div>
+            
+            <!-- Loading Text -->
+            <p class="text-white mt-4 text-center animate-pulse fade-in-up">Analyzing compliance...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Loading Screen Functions
+        function showLoadingScreen() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            loadingScreen.classList.remove('hidden');
+            
+            // Simulate loading time
+            setTimeout(() => {
+                hideLoadingScreen();
+                window.location.href = '/';
+            }, 3000);
+        }
+        
+        function hideLoadingScreen() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            loadingScreen.classList.add('hidden');
+        }
+        
+        // Utility functions
+        function showLoading(element) {
+            const originalText = element.innerHTML;
+            element.disabled = true;
+            element.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Processing...';
+            element.dataset.originalText = originalText;
+        }
+
+        function hideLoading(element) {
+            element.disabled = false;
+            element.innerHTML = element.dataset.originalText || 'Submit';
+        }
+
+        function showToast(message, type = 'info') {
+            const toastDiv = document.createElement('div');
+            toastDiv.className = `toast`;
+            
+            const colors = {
+                'success': 'bg-green-100 border border-green-400 text-green-700',
+                'error': 'bg-red-100 border border-red-400 text-red-700',
+                'warning': 'bg-yellow-100 border border-yellow-400 text-yellow-700',
+                'info': 'bg-blue-100 border border-blue-400 text-blue-700'
+            };
+            
+            toastDiv.className = `toast ${colors[type]}`;
+            toastDiv.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-current opacity-50 hover:opacity-75">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(toastDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (toastDiv.parentElement) {
+                    toastDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Legacy function for compatibility
+        function showAlert(message, type = 'info') {
+            showToast(message, type);
+        }
+
+        // File upload preview
+        function previewFiles(input, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            if (input.files && input.files.length > 0) {
+                Array.from(input.files).forEach((file, index) => {
+                    const fileDiv = document.createElement('div');
+                    fileDiv.className = 'flex items-center justify-between p-3 bg-gray-100 rounded-lg mb-2';
+                    fileDiv.innerHTML = `
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                <span class="text-blue-600 text-xs">${file.type.startsWith('image/') ? '🖼️' : '🎥'}</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">${file.name}</p>
+                                <p class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeFile(this, ${index})" class="text-red-500 hover:text-red-700">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    `;
+                    container.appendChild(fileDiv);
+                });
+            }
+        }
+
+        function removeFile(button, index) {
+            const input = button.closest('.file-input').querySelector('input[type="file"]');
+            const dt = new DataTransfer();
+            
+            Array.from(input.files).forEach((file, i) => {
+                if (i !== index) {
+                    dt.items.add(file);
+                }
+            });
+            
+            input.files = dt.files;
+            previewFiles(input, button.closest('.file-input').querySelector('[id$="-preview"]').id);
+        }
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
