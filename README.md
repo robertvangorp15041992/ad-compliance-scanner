@@ -1,287 +1,122 @@
-# Ad-Compliance Scanner
+# 🚀 Ad-Compliance Scanner
 
-Een AI-powered webapplicatie voor het analyseren van gezondheidsclaims in advertenties volgens EU-regelgeving.
+AI-Powered Health Claim Analysis for EU Compliance
 
-## 🎯 Overzicht
+## 🌍 Features
 
-De Ad-Compliance Scanner helpt marketeers en compliance teams bij het controleren van advertenties op geautoriseerde gezondheidsclaims. De applicatie gebruikt AI (DeepSeek) om tekst uit afbeeldingen en video's te extraheren en deze te matchen tegen een database van geautoriseerde claims.
+- **Multi-Format Support**: Images, videos, carousels, ZIP files
+- **AI-Powered Analysis**: OCR, Speech-to-Text, Claim Mapping
+- **EU Compliance**: Health claim regulations and risk assessment
+- **Multi-Language**: English, Spanish, German, French, Dutch
+- **Modern UI**: ClaimSafer branding with smooth animations
 
-## ✨ Functies
+## 🚀 Quick Deploy to Railway
 
-- **Multi-format ondersteuning**: Upload afbeeldingen, video's, carrousels en ZIP-bestanden
-- **AI-powered extractie**: OCR en speech-to-text voor volledige content analyse
-- **Intelligente claim mapping**: DeepSeek AI matcht content tegen geautoriseerde claims
-- **Risico assessment**: Automatische classificatie in toegestaan/on-hold/niet-toegestaan
-- **Rapportage**: Gedetailleerde compliance rapporten met aanbevelingen
-- **Multi-land ondersteuning**: Compliance check per doelmarkt
+### 1. Fork this Repository
+Click the "Fork" button on GitHub
 
-## 🏗️ Architectuur
+### 2. Deploy to Railway
+1. Go to [Railway.app](https://railway.app)
+2. Sign up with GitHub
+3. Click "New Project" → "Deploy from GitHub repo"
+4. Select your forked repository
+5. Railway will auto-detect Python and deploy
 
-- **Backend**: FastAPI (Python)
-- **Database**: PostgreSQL
-- **AI/ML**: DeepSeek API voor claim mapping
-- **OCR**: Google Vision API (placeholder)
-- **STT**: Whisper API (placeholder)
-- **Frontend**: Jinja2 templates + TailwindCSS
+### 3. Add PostgreSQL Database
+1. In Railway dashboard, click "New" → "Database" → "PostgreSQL"
+2. Railway will create a PostgreSQL database automatically
+3. Copy the database connection details
 
-## 📋 Vereisten
+### 4. Set Environment Variables
+In Railway project settings, add these variables:
+```
+DB_HOST=<railway_postgres_host>
+DB_NAME=<railway_postgres_name>
+DB_USER=<railway_postgres_user>
+DB_PASSWORD=<railway_postgres_password>
+DB_PORT=<railway_postgres_port>
+```
 
-- Python 3.8+
-- PostgreSQL 12+
-- FFmpeg (voor video audio extractie)
+### 5. Import CSV Data
+1. Go to Railway PostgreSQL dashboard
+2. Use the built-in query tool
+3. Import your `clean_claims.csv` data
 
-## 🚀 Installatie
+## 🏃‍♂️ Local Development
 
-### 1. Clone het project
+### Prerequisites
+- Python 3.9+
+- PostgreSQL (optional - app works with mock data)
 
+### Installation
 ```bash
-git clone <repository-url>
+git clone <your-repo>
 cd ad-compliance-scanner
-```
-
-### 2. Maak een virtuele omgeving
-
-```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# of
-venv\\Scripts\\activate  # Windows
-```
-
-### 3. Installeer dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Setup PostgreSQL database
-
-```sql
-CREATE DATABASE ad_compliance;
-CREATE USER compliance_user WITH PASSWORD 'your_password';
-GRANT ALL PRIVILEGES ON DATABASE ad_compliance TO compliance_user;
-```
-
-### 5. Configureer environment variables
-
-Maak een `.env` bestand:
-
-```env
-# Database configuratie
-DB_HOST=localhost
-DB_NAME=ad_compliance
-DB_USER=compliance_user
-DB_PASSWORD=your_password
-DB_PORT=5432
-
-# AI API keys
-DEEPSEEK_API_KEY=your_deepseek_api_key
-OPENAI_API_KEY=your_openai_api_key  # Voor Whisper
-GOOGLE_VISION_API_KEY=your_google_vision_api_key  # Optioneel
-
-# Applicatie configuratie
-WHISPER_MODEL=whisper-1
-```
-
-### 6. Start de applicatie
-
+### Run Locally
 ```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload
 ```
 
-De applicatie is nu beschikbaar op `http://localhost:8000`
+Visit: http://localhost:8000
 
-## 📊 Database Setup
-
-### Importeer claims data
-
-Upload je `masterfile_claims.csv` via de web interface of gebruik de API:
-
-```bash
-curl -X POST "http://localhost:8000/import-csv" \
-     -H "Content-Type: multipart/form-data" \
-     -F "csv_file=@masterfile_claims.csv"
-```
-
-### CSV Format
-
-Je CSV moet de volgende kolommen bevatten:
-- `ingredient`: Ingrediënt naam
-- `country`: Land code
-- `claim`: Geautoriseerde claim tekst
-- `dosage`: Toegestane dosering
-- `Health claim pending European authorisation`: Boolean flag voor on-hold claims
-- `claim use notes / disclaimers`: Disclaimer tekst
-- `category`: Claim categorie
-- `market overview`: Markt overzicht
-
-## 🔧 API Endpoints
-
-### Web Interface
-- `GET /` - Upload formulier
-- `POST /scan` - Start compliance scan
-- `GET /report/{scan_id}` - Bekijk rapport
-- `POST /import-csv` - Importeer claims data
-
-### API Endpoints
-- `GET /api/report/{scan_id}` - JSON rapport data
-- `GET /api/countries` - Lijst van beschikbare landen
-- `GET /health` - Health check
-
-## 🤖 AI Integration
-
-### DeepSeek Setup
-
-1. Registreer bij [DeepSeek](https://platform.deepseek.com/)
-2. Genereer een API key
-3. Voeg toe aan je `.env` bestand
-
-### Placeholder Implementaties
-
-De volgende services zijn geïmplementeerd als placeholders:
-- **Google Vision OCR**: Vervang met echte API calls
-- **Whisper STT**: Vervang met echte API calls
-
-## 📁 Project Structuur
+## 📁 Project Structure
 
 ```
 ad-compliance-scanner/
-├── main.py                 # FastAPI applicatie
+├── main.py                 # FastAPI application
 ├── db.py                   # Database manager
-├── modules/
-│   ├── ocr.py             # OCR processing
-│   ├── stt.py             # Speech-to-text
-│   ├── llm_mapper.py      # DeepSeek AI integration
-│   └── compliance.py      # Compliance checking
-├── templates/
-│   ├── base.html          # Base template
-│   ├── index.html         # Upload form
-│   └── report.html        # Report view
-├── static/
-│   ├── uploads/           # Uploaded files
-│   └── reports/           # Generated reports
-├── requirements.txt       # Python dependencies
-└── README.md             # Deze file
+├── translations.py         # Multi-language support
+├── modules/               # AI processing modules
+│   ├── ocr.py            # OCR processing
+│   ├── stt.py            # Speech-to-text
+│   ├── llm_mapper.py     # Claim mapping
+│   └── compliance.py     # Compliance checking
+├── templates/            # Jinja2 templates
+│   ├── simple_base.html  # Base template
+│   ├── index.html        # Upload form
+│   └── report.html       # Results page
+├── static/               # Static files
+└── clean_claims.csv      # Sample compliance data
 ```
 
-## 🔍 Gebruik
+## 🌐 Multi-Language Support
 
-### 1. Upload Content
+The application supports 5 languages:
+- 🇺🇸 English (default)
+- 🇪🇸 Español
+- 🇩🇪 Deutsch  
+- 🇫🇷 Français
+- 🇳🇱 Nederlands
 
-- Ga naar `http://localhost:8000`
-- Upload afbeeldingen, video's of ZIP bestanden
-- Voer tekst content in (headlines, ad copy, CTA)
-- Selecteer doelmarkten
+Switch languages using the dropdown in the navigation.
 
-### 2. Scan Pipeline
+## 🎨 Styling
 
-De applicatie voert automatisch uit:
-1. **OCR extractie** van afbeeldingen en video frames
-2. **Speech-to-text** van video audio
-3. **AI analyse** met DeepSeek voor claim mapping
-4. **Compliance check** tegen database
-5. **Rapport generatie** met risico assessment
+Built with ClaimSafer branding:
+- Custom color palette (#213B4E, #5F66D3)
+- Smooth animations and transitions
+- Professional B2B design
+- Responsive layout
 
-### 3. Rapport Bekijken
+## 📊 CSV Data Format
 
-Bekijk gedetailleerde resultaten:
-- ✅ **Allowed**: Geautoriseerde claims
-- ⚠️ **On-hold**: Claims die disclaimers vereisen
-- 🚫 **Not allowed**: Niet-geautoriseerde claims
-
-## 🛠️ Ontwikkeling
-
-### Code Style
-
-```bash
-# Format code
-black .
-
-# Lint code
-flake8 .
+Your compliance data should be in this format:
+```csv
+ingredient,country,claim,regulation,risk_level
+vitamin_c,netherlands,boosts immunity,EU_1924_2006,low
+protein,germany,builds muscle,EU_1924_2006,medium
 ```
 
-### Tests
+## 🔧 Configuration
 
-```bash
-pytest
-```
+Set these environment variables:
+- `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_PORT` - Database connection
+- `GOOGLE_VISION_API_KEY` - For OCR (optional)
+- `DEEPSEEK_API_KEY` - For AI processing (optional)
 
-### Debug Mode
+## 📝 License
 
-```bash
-uvicorn main:app --reload --log-level debug
-```
-
-## 🔒 Security
-
-- Valideer alle uploads op file type en size
-- Sanitize user input
-- Gebruik HTTPS in productie
-- Beperk API rate limits
-
-## 🚀 Productie Deployment
-
-### Docker (Aanbevolen)
-
-```dockerfile
-FROM python:3.9-slim
-
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-
-COPY . .
-EXPOSE 8000
-
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-### Environment Variables
-
-Zet de volgende variabelen in je productie omgeving:
-- Database credentials
-- API keys
-- Secret keys
-- CORS settings
-
-## 📈 Performance
-
-- Gebruik Redis voor caching
-- Implementeer Celery voor background tasks
-- Optimaliseer database queries
-- Gebruik CDN voor static files
-
-## 🤝 Bijdragen
-
-1. Fork het project
-2. Maak een feature branch
-3. Commit je changes
-4. Push naar de branch
-5. Open een Pull Request
-
-## 📄 Licentie
-
-Dit project is gelicenseerd onder de MIT License.
-
-## 🆘 Support
-
-Voor vragen of problemen:
-1. Check de [Issues](link-to-issues) pagina
-2. Lees de documentatie
-3. Neem contact op met het team
-
-## 🔮 Roadmap
-
-- [ ] PDF rapport generatie
-- [ ] Bulk scan functionaliteit
-- [ ] Real-time notifications
-- [ ] Advanced analytics dashboard
-- [ ] Multi-language support
-- [ ] API rate limiting
-- [ ] User authentication
-- [ ] Audit logging
-
----
-
-**Gemaakt met ❤️ voor compliance teams wereldwijd**
+MIT License - feel free to use and modify!
